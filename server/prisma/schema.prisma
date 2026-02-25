@@ -1,0 +1,23 @@
+// prisma/schema.prisma
+
+// 1. Bloco Generator (CORRIGIDO: provider e previewFeatures)
+generator client {
+  provider        = "prisma-client-js" // <-- CORRIGIDO!
+  // Inclua o 'driverAdapters' aqui para suportar o modo ES Modules
+  //previewFeatures = ["driverAdapters"]
+  // Removido 'output', pois o padrão é melhor, a menos que você saiba o que está fazendo.
+}
+
+// 2. Bloco Datasource (CORRIGIDO: 'previewFeatures' foi removido)
+datasource db {
+  provider = "mongodb"
+  url = env("DATABASE_URL")
+}
+
+// 3. Bloco Model (Correto)
+model User {
+  id    String @id @default(auto()) @map("_id") @db.ObjectId
+  email String @unique
+  name  String
+  age   Int
+}
